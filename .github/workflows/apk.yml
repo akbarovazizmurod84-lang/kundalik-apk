@@ -23,6 +23,17 @@ jobs:
         with:
           gradle-version: "8.7"
 
+      - name: Imzo kalitini tiklash
+        env:
+          KUNDALIK_KEY: ${{ secrets.KUNDALIK_KEY }}
+        run: |
+          if [ -n "$KUNDALIK_KEY" ]; then
+            echo "$KUNDALIK_KEY" | tr -d ' \r\n' | base64 -d > app/kundalik.keystore
+            echo "Doimiy kalit topildi"
+          else
+            echo "::warning::KUNDALIK_KEY secret topilmadi - vaqtinchalik kalit ishlatiladi"
+          fi
+
       - name: APK yig'ish
         run: gradle assembleRelease --no-daemon --stacktrace
 

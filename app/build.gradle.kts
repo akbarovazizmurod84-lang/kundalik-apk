@@ -10,16 +10,31 @@ android {
         applicationId = "uz.loyiha.kundalik"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        // Har bir GitHub yig'ishida versiya raqami o'zi oshadi,
+        // shunda yangi APK eskisining ustidan yangilanib o'rnatiladi.
+        val run = (System.getenv("GITHUB_RUN_NUMBER") ?: "0").toInt()
+        versionCode = run + 1
+        versionName = "1.0.$run"
+    }
+
+    // Doimiy kalit: barcha versiyalar bir xil imzolanadi,
+    // shuning uchun yangilanganda ma'lumotlar saqlanib qoladi.
+    // Kalit repozitoriyda emas: GitHub Actions uni KUNDALIK_KEY secret'idan tiklaydi.
+    val kalit = file("kundalik.keystore")
+    signingConfigs {
+        create("kundalik") {
+            storeFile = kalit
+            storePassword = System.getenv("KUNDALIK_PASS") ?: "kundalik2026"
+            keyAlias = "kundalik"
+            keyPassword = System.getenv("KUNDALIK_PASS") ?: "kundalik2026"
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Shaxsiy ilova: release ham debug kalit bilan imzolanadi,
-            // shunda APK telefonga to'g'ridan-to'g'ri o'rnatiladi.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (kalit.exists()) signingConfigs.getByName("kundalik")
+                            else signingConfigs.getByName("debug")
         }
     }
 
