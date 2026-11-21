@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Loyiha kundaligi</title>
+<style>
+  :root{
+    --bg:#F3F5F9; --card:#FFFFFF; --ink:#16202E; --muted:#6B7686; --line:#E3E7EE;
+    --brand:#3550D8; --brand-soft:#E8ECFD;
+    --ok:#1E9E5A; --ok-bg:#DDF5E7; --ok-ink:#0E6B3A;
+    --bad:#D93B3B; --bad-bg:#FBE1E1; --bad-ink:#9B1F1F;
+    --warn:#C98A12; --warn-bg:#FFF3D6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  input,textarea{font:inherit;color:inherit}
+
+  /* Tepa qism */
+  .top{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+  .top-row{display:flex;align-items:center;justify-content:space-between}
+  .top h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px}
+  .icon-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+  .icon-btn svg{width:20px;height:20px}
+  .chips{display:flex;gap:8px;overflow-x:auto;margin:10px -14px 0;padding:0 14px 2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);
+    color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+  .chip.on{background:#fff;color:var(--brand)}
+  .chip.add{background:transparent;border:1.5px dashed rgba(255,255,255,.7)}
+
+  main{padding:12px 12px 20px;max-width:560px;margin:0 auto}
+  .card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 1px 2px rgba(20,30,50,.06);margin-bottom:12px}
+
+  /* Eslatma bannerlari */
+  .alert{display:flex;gap:10px;align-items:center;background:var(--warn-bg);color:#6B4A05;
+    border-radius:14px;padding:11px 12px;margin-bottom:10px;font-size:14px;width:100%;text-align:left}
+  .alert b{font-weight:700}
+  .alert .dot{width:9px;height:9px;border-radius:50%;background:var(--warn);flex:0 0 auto}
+
+  /* Loyiha sarlavhasi */
+  .proj-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .proj-name{font-size:18px;font-weight:700;margin:0;word-break:break-word}
+  .proj-days{color:var(--muted);font-size:13px;margin-top:3px}
+  .edit-btn{flex:0 0 auto;padding:7px 12px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:600;font-size:13px}
+
+  /* Kalendar */
+  .month-nav{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+  .month-nav h2{margin:0;font-size:16px;font-weight:700}
+  .nav-btn{width:36px;height:36px;border-radius:11px;background:var(--bg);display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--brand)}
+  .nav-btn:disabled{opacity:.3}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .wd{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
+  .wd.sch{color:var(--brand)}
+  .day{position:relative;aspect-ratio:1/1.12;border-radius:11px;background:var(--bg);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;min-width:0;overflow:hidden}
+  .day .n{font-size:15px;font-weight:700;line-height:1}
+  .day .lbl{font-size:min(8.5px,1.95vw);font-weight:700;margin-top:4px;letter-spacing:-.2px;line-height:1;max-width:100%;overflow:hidden;white-space:nowrap}
+  .day.blank{background:transparent}
+  .day.future{opacity:.38}
+  .day.sch::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+  .day.ok{background:var(--ok);color:#fff}
+  .day.bad{background:var(--bad);color:#fff}
+  .day.ok::after,.day.bad::after{background:#fff}
+  .day.miss{background:#fff;box-shadow:inset 0 0 0 1.5px var(--warn)}
+  .day.miss .lbl{color:var(--warn)}
+  .day.today{box-shadow:inset 0 0 0 2.5px var(--ink)}
+  .day.today.ok,.day.today.bad{box-shadow:inset 0 0 0 2.5px var(--ink),inset 0 0 0 4px #fff}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:12px;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+
+  /* Haftalik ro'yxat */
+  .sec-title{font-size:15px;font-weight:700;margin:2px 0 10px}
+  .week-item{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);width:100%;text-align:left}
+  .week-item:first-of-type{border-top:0}
+  .wi-date{flex:0 0 52px;text-align:center}
+  .wi-date b{display:block;font-size:17px}
+  .wi-date small{color:var(--muted);font-size:11px}
+  .wi-body{flex:1;min-width:0}
+  .wi-text{font-size:13.5px;color:var(--ink);margin-top:4px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .wi-text.empty{color:var(--muted);font-style:italic}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .pill.ok{background:var(--ok-bg);color:var(--ok-ink)}
+  .pill.bad{background:var(--bad-bg);color:var(--bad-ink)}
+  .pill.miss{background:var(--warn-bg);color:#7A5208}
+  .pill.wait{background:var(--brand-soft);color:var(--brand)}
+  .pill.gray{background:var(--bg);color:var(--muted)}
+
+  /* Bo'sh holat */
+  .empty{text-align:center;padding:40px 20px}
+  .empty .big{font-size:52px}
+  .empty h2{margin:10px 0 6px;font-size:19px}
+  .empty p{color:var(--muted);margin:0 0 20px;line-height:1.45}
+
+  .btn{display:block;width:100%;padding:14px;border-radius:14px;font-weight:700;font-size:16px;text-align:center}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.soft{background:var(--bg);color:var(--ink)}
+  .btn.danger-soft{background:var(--bad-bg);color:var(--bad-ink)}
+  .btn.danger{background:var(--bad);color:#fff}
+
+  /* Jadvallar */
+  .st-top{display:flex;align-items:center;gap:14px}
+  .ring{flex:0 0 auto;width:74px;height:74px}
+  .st-pct{font-size:30px;font-weight:800;line-height:1}
+  .st-sub{color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.4}
+  .counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}
+  .cnt{background:var(--bg);border-radius:12px;padding:8px;text-align:center}
+  .cnt b{display:block;font-size:18px}
+  .cnt small{font-size:11px;color:var(--muted)}
+  .cnt.ok b{color:var(--ok)} .cnt.bad b{color:var(--bad)} .cnt.miss b{color:var(--warn)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+  th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:700;padding:7px 4px;border-bottom:1px solid var(--line)}
+  td{padding:8px 4px;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  td.r,th.r{text-align:right}
+  .note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}
+
+  /* Pastki menyu */
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);
+    display:flex;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:12px;color:var(--muted);font-size:12px;font-weight:600}
+  .tab svg{width:23px;height:23px}
+  .tab.on{color:var(--brand);background:var(--brand-soft)}
+
+  /* Oynalar */
+  .overlay{position:fixed;inset:0;z-index:20;background:rgba(15,22,35,.5);display:flex;align-items:flex-end;justify-content:center;
+    animation:fade .15s ease}
+  .sheet{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto;
+    padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .2s ease}
+  @keyframes fade{from{opacity:0}} @keyframes up{from{transform:translateY(40px)}}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .sheet-head h3{margin:0;font-size:19px}
+  .sheet-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .x{width:36px;height:36px;border-radius:50%;background:var(--bg);font-size:20px;line-height:1;flex:0 0 auto}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+  .field .hint{font-weight:400;color:var(--muted);font-size:12.5px}
+  textarea,input[type=text],input[type=time]{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px;background:#fff;outline:none}
+  textarea{min-height:110px;resize:vertical;line-height:1.4}
+  textarea:focus,input:focus{border-color:var(--brand)}
+  .range-row{display:flex;align-items:center;gap:12px}
+  input[type=range]{flex:1;accent-color:var(--brand);height:28px}
+  .range-val{flex:0 0 56px;text-align:center;font-weight:800;font-size:18px;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:6px 0}
+  .quick{display:flex;gap:6px;margin-top:8px}
+  .quick button{flex:1;padding:7px 0;border-radius:9px;background:var(--bg);font-size:13px;font-weight:600}
+  .prev{background:var(--bg);border-radius:13px;padding:11px 12px;font-size:14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .choose{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .choose button{padding:16px 8px;border-radius:15px;font-weight:800;font-size:17px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .choose button small{font-weight:500;font-size:11.5px;opacity:.9}
+  .choose .f{background:var(--bad)} .choose .c{background:var(--ok)}
+  .choose button.was{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+  .ro-box{background:var(--bg);border-radius:13px;padding:12px;white-space:pre-wrap;word-break:break-word;line-height:1.45;min-height:50px}
+  .lock{display:flex;gap:8px;align-items:center;background:var(--brand-soft);color:var(--brand);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin-bottom:14px}
+  .days-pick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .days-pick button{padding:12px 0;border-radius:12px;background:var(--bg);font-weight:700;font-size:14px}
+  .days-pick button.on{background:var(--brand);color:#fff}
+  .err{color:var(--bad);font-size:13px;margin-top:6px;min-height:1px}
+  .row-gap{display:grid;gap:10px}
+  .set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+  .set-row:first-child{border-top:0}
+  .set-row .t{font-weight:600}
+  .set-row .d{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .small-btn{padding:8px 12px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;flex:0 0 auto}
+
+  .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;
+    background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.2);
+    animation:up .2s ease;max-width:90vw;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>Loyiha kundaligi</h1>
+    <button class="icon-btn" id="btnSettings" aria-label="Sozlamalar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+    </button>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main id="main"></main>
+
+<nav class="tabs">
+  <button class="tab on" data-tab="cal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    Kalendar
+  </button>
+  <button class="tab" data-tab="stats">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+    Jadvallar
+  </button>
+</nav>
+
+<div id="layer"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Yordamchi ---------- */
+const WD_SHORT = ["Du","Se","Ch","Pa","Ju","Sh","Ya"];
+const WD_LONG  = ["Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba","Yakshanba"];
+const MONTHS   = ["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"];
+const MONTHS_G = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+const EDIT_DAYS = 2;            // bugun + oxirgi 2 kun tahrirlanadi
+const STORE_KEY = "loyiha_kundaligi_v1";
+const Native = (typeof window.Android !== "undefined") ? window.Android : null;
+
+const pad = n => String(n).padStart(2,"0");
+const keyOf = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fromKey = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y,m-1,d); };
+const wdOf = d => (d.getDay()+6)%7;                 // 0 = Dushanba
+const todayDate = () => { const t = new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); };
+const addDays = (d,n) => new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const daysBetween = (a,b) => Math.round((b - a) / 86400000);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const niceDate = d => d.getDate()+"-"+MONTHS_G[d.getMonth()]+", "+WD_LONG[wdOf(d)];
+const uid = () => "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- Ma'lumotlar ---------- */
+let state = { projects:[], entries:{}, current:null, remind:{h:20,m:0} };
+
+function load(){
+  let raw = null;
+  try { if (Native && Native.loadData) raw = Native.loadData(); } catch(e){}
+  if (!raw) { try { raw = localStorage.getItem(STORE_KEY); } catch(e){} }
+  if (raw) {
+    try {
+      const s = JSON.parse(raw);
+      state.projects = Array.isArray(s.projects) ? s.projects : [];
+      state.entries  = s.entries && typeof s.entries === "object" ? s.entries : {};
+      state.current  = s.current || null;
+      if (s.remind && typeof s.remind.h === "number") state.remind = s.remind;
+    } catch(e){}
+  }
+  if (!state.projects.find(p => p.id === state.current)) state.current = state.projects[0] ? state.projects[0].id : null;
+}
+function save(){
+  const s = JSON.stringify(state);
+  try { localStorage.setItem(STORE_KEY, s); } catch(e){}
+  try { if (Native && Native.saveData) Native.saveData(s); } catch(e){}
+}
+
+const curProject = () => state.projects.find(p => p.id === state.current) || null;
+const entryOf = (pid, key) => (state.entries[pid] || {})[key] || null;
+const isScheduled = (p, d) => p.days.indexOf(wdOf(d)) !== -1;
+const projStart = p => fromKey(p.created || keyOf(todayDate()));
+const isEditable = d => { const diff = daysBetween(d, todayDate()); return diff >= 0 && diff <= EDIT_DAYS; };
+const daysLabel = p => p.days.slice().sort((a,b)=>a-b).map(i => WD_SHORT[i]).join(" · ");
+
+/* ---------- Ko'rinish holati ---------- */
+const ui = { tab:"cal", calY:null, calM:null, stY:null, stM:null };
+(function(){ const t = todayDate(); ui.calY = ui.stY = t.getFullYear(); ui.calM = ui.stM = t.getMonth(); })();
+
+/* ---------- Eslatma: to'ldirilmagan (hali tahrirlanadigan) kunlar ---------- */
+function pendingList(){
+  const out = [], t = todayDate();
+  state.projects.forEach(p => {
+    for (let i = EDIT_DAYS; i >= 0; i--) {
+      const d = addDays(t, -i);
+      if (d < projStart(p)) continue;
+      if (isScheduled(p, d) && !entryOf(p.id, keyOf(d))) out.push({p, d, i});
+    }
+  });
+  return out;
+}
+
+/* ---------- Tepa: loyihalar ---------- */
+function renderChips(){
+  const el = document.getElementById("chips");
+  el.innerHTML = state.projects.map(p =>
+    `<button class="chip ${p.id===state.current?"on":""}" data-pid="${p.id}">${esc(p.name)}</button>`
+  ).join("") + `<button class="chip add" id="chipAdd">+ Loyiha</button>`;
+  el.querySelectorAll("[data-pid]").forEach(b => b.onclick = () => {
+    state.current = b.dataset.pid; save(); render();
+  });
+  document.getElementById("chipAdd").onclick = () => openProject(null);
+  const on = el.querySelector(".chip.on");
+  if (on && on.scrollIntoView) on.scrollIntoView({inline:"center", block:"nearest"});
+}
+
+/* ---------- Kalendar ---------- */
+function renderCalendar(){
+  const main = document.getElementById("main");
+  const p = curProject();
+  if (!p) {
+    main.innerHTML = `<div class="card empty">
+        <div class="big">📅</div>
+        <h2>Hali loyiha yo'q</h2>
+        <p>Loyiha qo'shing va haftaning qaysi kunlari ishlashingiz kerakligini belgilang. Ilova shu kunlarda eslatib turadi.</p>
+        <button class="btn primary" id="firstAdd">+ Birinchi loyihani qo'shish</button>
+      </div>`;
+    document.getElementById("firstAdd").onclick = () => openProject(null);
+    return;
+  }
+  const t = todayDate();
+  const first = new Date(ui.calY, ui.calM, 1);
+  const nDays = new Date(ui.calY, ui.calM+1, 0).getDate();
+  const lead = wdOf(first);
+  const isCurMonth = ui.calY === t.getFullYear() && ui.calM === t.getMonth();
+
+  let cells = WD_SHORT.map((w,i) => `<div class="wd ${p.days.includes(i)?"sch":""}">${w}</div>`).join("");
+  for (let i = 0; i < lead; i++) cells += `<div class="day blank"></div>`;
+  for (let dn = 1; dn <= nDays; dn++) {
+    const d = new Date(ui.calY, ui.calM, dn), k = keyOf(d);
+    const e = entryOf(p.id, k), sch = isScheduled(p, d);
+    const cls = ["day"]; let lbl = "";
+    if (sch) cls.push("sch");
+    if (d > t) cls.push("future");
+    else if (e) { cls.push(e.status === "completed" ? "ok" : "bad"); lbl = e.status === "completed" ? "Completed" : "Fail"; }
+    else if (sch && d >= projStart(p) && daysBetween(d,t) > 0) { cls.push("miss"); lbl = "—"; }
+    if (d.getTime() === t.getTime()) cls.push("today");
+    cells += `<button class="${cls.join(" ")}" data-k="${k}" ${d > t ? "disabled" : ""}>
+        <span class="n">${dn}</span>${lbl ? `<span class="lbl">${lbl}</span>` : ""}</button>`;
+  }
+
+  // Ogohlantirishlar (faqat shu loyiha emas — hammasi)
+  const pend = pendingList();
+  const alerts = pend.map(x => {
+    const when = x.i === 0 ? "Bugun" : x.i === 1 ? "Kecha" : niceDate(x.d).split(",")[0];
+    return `<button class="alert" data-ap="${x.p.id}" data-ak="${keyOf(x.d)}"><span class="dot"></span>
+      <span><b>${when}</b> «${esc(x.p.name)}» uchun bajarilgan ish kiritilmagan. Kiritish uchun bosing.</span></button>`;
+  }).join("");
+
+  // Shu hafta
+  const wStart = addDays(t, -wdOf(t));
+  let week = "";
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(wStart, i), k = keyOf(d), e = entryOf(p.id, k), sch = isScheduled(p, d);
+    if (!sch && !e) continue;
+    let pill, text;
+    if (e) {
+      pill = e.status === "completed" ? `<span class="pill ok">Completed</span>` : `<span class="pill bad">Fail</span>`;
+      pill += ` <span class="pill gray">Reja: ${e.pct}%</span>`;
+      text = e.text ? `<div class="wi-text">${esc(e.text)}</div>` : `<div class="wi-text empty">Izoh yozilmagan</div>`;
+    } else if (d > t) { pill = `<span class="pill gray">Rejada</span>`; text = ""; }
+    else if (d.getTime() === t.getTime()) { pill = `<span class="pill wait">Bugun kiritilishi kerak</span>`; text = ""; }
+    else if (d < projStart(p)) { pill = `<span class="pill gray">Loyiha hali boshlanmagan</span>`; text = ""; }
+    else { pill = `<span class="pill miss">Kiritilmagan</span>`; text = ""; }
+    week += `<button class="week-item" data-k="${k}" ${d > t ? "disabled" : ""}>
+      <div class="wi-date"><b>${d.getDate()}</b><small>${WD_SHORT[wdOf(d)]}</small></div>
+      <div class="wi-body">${pill}${text}</div></button>`;
+  }
+
+  main.innerHTML = `${alerts}
+    <div class="card">
+      <div class="proj-head">
+        <div><h2 class="proj-name">${esc(p.name)}</h2><div class="proj-days">Ish kunlari: ${daysLabel(p)}</div></div>
+        <button class="edit-btn" id="editProj">✎ Tahrir</button>
+      </div>
+      <div class="month-nav">
+        <button class="nav-btn" id="mPrev">‹</button>
+        <h2>${MONTHS[ui.calM]} ${ui.calY}</h2>
+        <button class="nav-btn" id="mNext" ${isCurMonth ? "disabled" : ""}>›</button>
+      </div>
+      <div class="grid">${cells}</div>
+      <div class="legend">
+        <span><i style="background:var(--ok)"></i>Completed</span>
+        <span><i style="background:var(--bad)"></i>Fail</span>
+        <span><i style="box-shadow:inset 0 0 0 1.5px var(--warn)"></i>Kiritilmagan</span>
+        <span><i style="background:var(--brand);border-radius:50%;width:8px;height:8px"></i>Ish kuni</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-title">Shu hafta qilgan ishlarim</div>
+      ${week || `<div class="note">Bu haftada ish kuni yo'q.</div>`}
+    </div>`;
+
+  main.querySelectorAll("[data-k]").forEach(b => b.onclick = () => openDay(p, fromKey(b.dataset.k)));
+  main.querySelectorAll("[data-ap]").forEach(b => b.onclick = () => {
+    state.current = b.dataset.ap; save(); render();
+    openDay(curProject(), fromKey(b.dataset.ak));
+  });
+  document.getElementById("editProj").onclick = () => openProject(p);
+  document.getElementById("mPrev").onclick = () => { ui.calM--; if (ui.calM < 0) { ui.calM = 11; ui.calY--; } render(); };
+  document.getElementById("mNext").onclick = () => { if (isCurMonth) return; ui.calM++; if (ui.calM > 11) { ui.calM = 0; ui.calY++; } render(); };
+}
+
+/* ---------- Jadvallar ---------- */
+function statsFor(p, y, m){
+  const t = todayDate();
+  const mStart = new Date(y, m, 1), mEnd = new Date(y, m+1, 0);
+  const start = projStart(p) > mStart ? projStart(p) : mStart;
+  const end = mEnd < t ? mEnd : t;
+  const rows = []; let ok = 0, bad = 0, miss = 0, pctSum = 0, pctN = 0;
+  for (let d = new Date(start); d <= end; d = addDays(d, 1)) {
+    if (!isScheduled(p, d)) continue;                  // belgilanmagan kunlar hisobga olinmaydi
+    const e = entryOf(p.id, keyOf(d));
+    const isToday = d.getTime() === t.getTime();
+    if (!e && isToday) { rows.push({d, st:"wait"}); continue; }   // bugun hali tugamagan
+    if (e) {
+      if (e.status === "completed") ok++; else bad++;
+      pctSum += Number(e.pct) || 0; pctN++;
+      rows.push({d, st:e.status, pct:e.pct});
+    } else { miss++; rows.push({d, st:"miss"}); }
+  }
+  const total = ok + bad + miss;
+  return { rows, ok, bad, miss, total, pct: total ? Math.round(ok * 100 / total) : null,
+           avgPlan: pctN ? Math.round(pctSum / pctN) : null };
+}
+
+function ringSvg(pct){
+  const r = 31, c = 2 * Math.PI * r, v = pct == null ? 0 : pct;
+  const col = pct == null ? "var(--line)" : pct >= 70 ? "var(--ok)" : pct >= 40 ? "var(--warn)" : "var(--bad)";
+  return `<svg class="ring" viewBox="0 0 74 74"><circle cx="37" cy="37" r="${r}" fill="none" stroke="var(--bg)" stroke-width="9"/>
+    ${v > 0 ? `<circle cx="37" cy="37" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round"
+      stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 37 37)"/>` : ""}</svg>`;
+}
+
+function renderStats(){
+  const main = document.getElementById("main");
+  const t = todayDate();
+  const isCurMonth = ui.stY === t.getFullYear() && ui.stM === t.getMonth();
+  if (!state.projects.length) {
+    main.innerHTML = `<div class="card empty"><div class="big">📊</div><h2>Jadval uchun loyiha kerak</h2>
+      <p>Avval loyiha qo'shing — keyin har bir loyiha uchun alohida jadval shu yerda paydo bo'ladi.</p>
+      <button class="btn primary" id="firstAdd">+ Loyiha qo'shish</button></div>`;
+    document.getElementById("firstAdd").onclick = () => openProject(null);
+    return;
+  }
+  const rangeTxt = isCurMonth ? `1-${MONTHS_G[ui.stM]} — bugungacha` : `butun ${MONTHS_G[ui.stM]} oyi`;
+  let html = `<div class="card" style="padding:10px 14px"><div class="month-nav" style="margin:0">
+      <button class="nav-btn" id="sPrev">‹</button>
+      <h2>${MONTHS[ui.stM]} ${ui.stY}</h2>
+      <button class="nav-btn" id="sNext" ${isCurMonth ? "disabled" : ""}>›</button></div></div>`;
+
+  // Hozir tanlangan loyiha birinchi
+  const list = state.projects.slice().sort((a,b) => (a.id===state.current ? -1 : b.id===state.current ? 1 : 0));
+  list.forEach(p => {
+    const s = statsFor(p, ui.stY, ui.stM);
+    const rows = s.rows.map(r => {
+      const st = r.st === "completed" ? `<span class="pill ok">Completed</span>`
+              : r.st === "fail" ? `<span class="pill bad">Fail</span>`
+              : r.st === "wait" ? `<span class="pill wait">Bugun</span>`
+              : `<span class="pill miss">Kiritilmagan</span>`;
+      return `<tr><td>${r.d.getDate()}-${MONTHS_G[r.d.getMonth()].slice(0,3)}</td><td>${WD_SHORT[wdOf(r.d)]}</td><td>${st}</td>
+        <td class="r">${r.pct != null ? r.pct + "%" : "—"}</td></tr>`;
+    }).join("");
+    html += `<div class="card">
+      <div class="st-top">${ringSvg(s.pct)}
+        <div style="min-width:0"><div style="font-weight:700;font-size:16px;word-break:break-word">${esc(p.name)}</div>
+          <div class="st-pct" style="margin-top:4px">${s.pct == null ? "—" : s.pct + "%"}</div>
+          <div class="st-sub">Bajarilish (${rangeTxt})</div></div>
+      </div>
+      <div class="counts">
+        <div class="cnt ok"><b>${s.ok}</b><small>Completed</small></div>
+        <div class="cnt bad"><b>${s.bad}</b><small>Fail</small></div>
+        <div class="cnt miss"><b>${s.miss}</b><small>Kiritilmagan</small></div>
+      </div>
+      ${s.avgPlan != null ? `<div class="note" style="margin:0 0 6px">Rejadagi ishlar o'rtacha <b>${s.avgPlan}%</b> bajarilgan.</div>` : ""}
+      ${rows ? `<table><thead><tr><th>Sana</th><th>Kun</th><th>Holat</th><th class="r">Reja</th></tr></thead><tbody>${rows}</tbody></table>`
+             : `<div class="note">Bu oyda hali ish kuni bo'lmagan.</div>`}
+      <div class="note">Faqat ish kunlari hisoblanadi: ${daysLabel(p)}. Foiz = Completed kunlar ÷ hisoblangan ish kunlari.</div>
+    </div>`;
+  });
+  main.innerHTML = html;
+  document.getElementById("sPrev").onclick = () => { ui.stM--; if (ui.stM < 0) { ui.stM = 11; ui.stY--; } render(); };
+  document.getElementById("sNext").onclick = () => { if (isCurMonth) return; ui.stM++; if (ui.stM > 11) { ui.stM = 0; ui.stY++; } render(); };
+}
+
+/* ---------- Oynalar (modal) ---------- */
+let modalOpen = false;
+function openSheet(html, onMount){
+  const layer = document.getElementById("layer");
+  layer.innerHTML = `<div class="overlay" id="ov"><div class="sheet" role="dialog">${html}</div></div>`;
+  modalOpen = true;
+  document.getElementById("ov").addEventListener("click", e => { if (e.target.id === "ov") closeSheet(); });
+  layer.querySelectorAll("[data-close]").forEach(b => b.onclick = closeSheet);
+  if (onMount) onMount(layer);
+}
+function closeSheet(){ document.getElementById("layer").innerHTML = ""; modalOpen = false; }
+function toast(msg){
+  const el = document.createElement("div"); el.className = "toast"; el.textContent = msg;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 2200);
+}
+
+/* Kun oynasi */
+function openDay(p, d){
+  if (!p) return;
+  const t = todayDate();
+  if (d > t) return;
+  const k = keyOf(d), e = entryOf(p.id, k), sch = isScheduled(p, d);
+  const head = `<div class="sheet-head"><div><h3>${niceDate(d)}</h3>
+      <p>${esc(p.name)} · ${sch ? "ish kuni" : "rejada yo'q kun"}</p></div>
+      <button class="x" data-close>×</button></div>`;
+
+  if (!isEditable(d)) {
+    openSheet(`${head}
+      <div class="lock">🔒 Bu kun 2 kundan eski — faqat ko'rish mumkin, tahrirlab bo'lmaydi.</div>
+      ${e ? `<div class="field"><label>Bajargan ishlarim</label><div class="ro-box">${e.text ? esc(e.text) : "<i style='color:var(--muted)'>Izoh yozilmagan</i>"}</div></div>
+          <div class="prev"><span>Rejadagi ishlar bajarilishi</span><b>${e.pct}%</b></div>
+          <div class="prev"><span>Holat</span>${e.status === "completed" ? `<span class="pill ok">Completed</span>` : `<span class="pill bad">Fail</span>`}</div>`
+        : `<div class="ro-box" style="color:var(--muted)">Bu kunga hech narsa kiritilmagan.</div>`}
+      <div style="height:12px"></div><button class="btn soft" data-close>Yopish</button>`);
+    return;
+  }
+
+  const pct = e ? e.pct : 0;
+  openSheet(`${head}
+    <div class="field"><label for="txt">Bajargan ishlarim</label>
+      <textarea id="txt" placeholder="Bugun nima qildingiz? Masalan: dizaynni tugatdim, 2 ta xatoni tuzatdim...">${e ? esc(e.text || "") : ""}</textarea></div>
+    <div class="field"><label>Rejadagi ishlardan qanchasi qilindi <span class="hint">(taxminan)</span></label>
+      <div class="range-row"><input type="range" id="pct" min="0" max="100" step="5" value="${pct}"><div class="range-val" id="pctV">${pct}%</div></div>
+      <div class="quick">${[0,25,50,75,100].map(v => `<button data-q="${v}">${v}%</button>`).join("")}</div>
+    </div>
+    ${e ? `<div class="prev"><span>Oldingi belgi</span>${e.status === "completed" ? `<span class="pill ok">Completed</span>` : `<span class="pill bad">Fail</span>`}</div>` : ""}
+    <label style="display:block;font-weight:700;font-size:14px;margin-bottom:8px">Holatni tanlang <span class="hint" style="font-weight:400;color:var(--muted)">— tanlashingiz bilan saqlanadi</span></label>
+    <div class="choose">
+      <button class="f ${e && e.status === "fail" ? "was" : ""}" data-st="fail">✕ Fail<small>bajarilmadi</small></button>
+      <button class="c ${e && e.status === "completed" ? "was" : ""}" data-st="completed">✓ Completed<small>bajarildi</small></button>
+    </div>`, layer => {
+      const r = layer.querySelector("#pct"), v = layer.querySelector("#pctV");
+      r.oninput = () => v.textContent = r.value + "%";
+      layer.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { r.value = b.dataset.q; v.textContent = r.value + "%"; });
+      layer.querySelectorAll("[data-st]").forEach(b => b.onclick = () => {
+        if (!state.entries[p.id]) state.entries[p.id] = {};
+        state.entries[p.id][k] = { text: layer.querySelector("#txt").value.trim(), pct: Number(r.value),
+                                    status: b.dataset.st, saved: Date.now() };
+        save(); closeSheet(); render();
+        toast(b.dataset.st === "completed" ? "Saqlandi: Completed ✓" : "Saqlandi: Fail");
+      });
+    });
+}
+
+/* Loyiha qo'shish / tahrirlash */
+function openProject(p){
+  const isNew = !p;
+  let days = p ? p.days.slice() : [];
+  openSheet(`<div class="sheet-head"><div><h3>${isNew ? "Yangi loyiha" : "Loyihani tahrirlash"}</h3>
+      <p>${isNew ? "Nom va ish kunlarini kiriting" : esc(p.name)}</p></div><button class="x" data-close>×</button></div>
+    <div class="field"><label for="pname">Loyiha nomi</label>
+      <input type="text" id="pname" maxlength="60" placeholder="Masalan: Mobil ilova" value="${p ? esc(p.name) : ""}"></div>
+    <div class="field"><label>Haftada qaysi kunlari bajariladi?</label>
+      <div class="days-pick">${WD_SHORT.map((w,i) => `<button data-d="${i}" class="${days.includes(i)?"on":""}">${w}</button>`).join("")}</div>
+      <div class="note" id="dcount"></div><div class="err" id="perr"></div></div>
+    <div class="row-gap">
+      <button class="btn primary" id="psave">${isNew ? "Qo'shish" : "Saqlash"}</button>
+      ${isNew ? "" : `<button class="btn danger-soft" id="pdel">Loyihani o'chirish</button>`}
+    </div>`, layer => {
+      const upd = () => layer.querySelector("#dcount").textContent = days.length
+        ? `Haftada ${days.length} marta: ${days.slice().sort((a,b)=>a-b).map(i => WD_LONG[i]).join(", ")}` : "Kamida bitta kun tanlang";
+      upd();
+      layer.querySelectorAll("[data-d]").forEach(b => b.onclick = () => {
+        const i = Number(b.dataset.d);
+        days = days.includes(i) ? days.filter(x => x !== i) : days.concat(i);
+        b.classList.toggle("on"); upd();
+      });
+      layer.querySelector("#psave").onclick = () => {
+        const name = layer.querySelector("#pname").value.trim();
+        const err = layer.querySelector("#perr");
+        if (!name) { err.textContent = "Loyiha nomini yozing."; return; }
+        if (!days.length) { err.textContent = "Kamida bitta kunni tanlang."; return; }
+        days.sort((a,b)=>a-b);
+        if (isNew) {
+          const np = { id: uid(), name, days, created: keyOf(todayDate()) };
+          state.projects.push(np); state.current = np.id;
+          toast("Loyiha qo'shildi");
+        } else { p.name = name; p.days = days; toast("Saqlandi"); }
+        save(); closeSheet(); ui.tab = "cal"; render();
+      };
+      const del = layer.querySelector("#pdel");
+      if (del) del.onclick = () => {
+        if (!del.dataset.sure) { del.dataset.sure = "1"; del.className = "btn danger";
+          del.textContent = "Rostdan o'chirilsinmi? Yana bir marta bosing"; return; }
+        state.projects = state.projects.filter(x => x.id !== p.id);
+        delete state.entries[p.id];
+        state.current = state.projects[0] ? state.projects[0].id : null;
+        save(); closeSheet(); render(); toast("Loyiha o'chirildi");
+      };
+    });
+}
+
+/* Sozlamalar: eslatma vaqti va zaxira */
+function openSettings(){
+  const hm = pad(state.remind.h) + ":" + pad(state.remind.m);
+  let permTxt = "Ilova ichida";
+  try { if (Native && Native.notifAllowed) permTxt = Native.notifAllowed() ? "Ruxsat berilgan ✓" : "Ruxsat berilmagan"; } catch(e){}
+  openSheet(`<div class="sheet-head"><div><h3>Eslatmalar</h3><p>Ish kiritilmasa telefonga bildirishnoma keladi</p></div>
+      <button class="x" data-close>×</button></div>
+    <div class="card" style="background:var(--bg);box-shadow:none">
+      <div class="set-row"><div><div class="t">Eslatma vaqti</div><div class="d">Ish kunida shu vaqtgacha kiritilmasa eslatadi</div></div>
+        <input type="time" id="rtime" value="${hm}" style="width:130px"></div>
+      <div class="set-row"><div><div class="t">Bildirishnomalar</div><div class="d">${permTxt}</div></div>
+        <button class="small-btn" id="rperm">Ruxsat</button></div>
+      <div class="set-row"><div><div class="t">Sinab ko'rish</div><div class="d">Hozir bitta eslatma yuboradi</div></div>
+        <button class="small-btn" id="rtest">Sinash</button></div>
+    </div>
+    <div class="sec-title" style="margin-top:6px">Zaxira nusxa</div>
+    <div class="note" style="margin:0 0 10px">Telefon almashtirsangiz: "Nusxalash" ni bosib matnni saqlab qo'ying, yangi telefonda "Tiklash" ga qo'ying.</div>
+    <div class="row-gap">
+      <button class="btn soft" id="bcopy">Ma'lumotlarni nusxalash</button>
+      <button class="btn soft" id="brest">Zaxiradan tiklash</button>
+    </div>`, layer => {
+      layer.querySelector("#rtime").onchange = ev => {
+        const [h,m] = ev.target.value.split(":").map(Number);
+        if (isNaN(h)) return;
+        state.remind = {h, m: m || 0}; save();
+        try { if (Native && Native.setReminder) Native.setReminder(h, m || 0); } catch(e){}
+        toast("Eslatma vaqti: " + ev.target.value);
+      };
+      layer.querySelector("#rperm").onclick = () => {
+        try { if (Native && Native.requestNotif) { Native.requestNotif(); toast("Ruxsat oynasi ochildi"); return; } } catch(e){}
+        toast("Bu funksiya telefondagi ilovada ishlaydi");
+      };
+      layer.querySelector("#rtest").onclick = () => {
+        try { if (Native && Native.testNotify) { Native.testNotify(); return; } } catch(e){}
+        toast("Bu funksiya telefondagi ilovada ishlaydi");
+      };
+      layer.querySelector("#bcopy").onclick = () => {
+        const s = JSON.stringify(state);
+        try { if (Native && Native.copyText) { Native.copyText(s); toast("Nusxalandi"); return; } } catch(e){}
+        try { navigator.clipboard.writeText(s).then(() => toast("Nusxalandi"), () => toast("Nusxalab bo'lmadi")); } catch(e){ toast("Nusxalab bo'lmadi"); }
+      };
+      layer.querySelector("#brest").onclick = openRestore;
+    });
+}
+function openRestore(){
+  openSheet(`<div class="sheet-head"><div><h3>Zaxiradan tiklash</h3><p>Nusxalangan matnni shu yerga qo'ying</p></div>
+      <button class="x" data-close>×</button></div>
+    <div class="field"><textarea id="rtxt" placeholder='{"projects":[...'></textarea><div class="err" id="rerr"></div></div>
+    <button class="btn primary" id="rgo">Tiklash</button>`, layer => {
+      layer.querySelector("#rgo").onclick = () => {
+        try {
+          const s = JSON.parse(layer.querySelector("#rtxt").value);
+          if (!Array.isArray(s.projects)) throw 0;
+          state.projects = s.projects; state.entries = s.entries || {};
+          state.current = s.current || (s.projects[0] && s.projects[0].id) || null;
+          if (s.remind) state.remind = s.remind;
+          save(); closeSheet(); render(); toast("Ma'lumotlar tiklandi");
+        } catch(e) { layer.querySelector("#rerr").textContent = "Matn noto'g'ri. To'liq nusxani qo'ying."; }
+      };
+    });
+}
+
+/* ---------- Asosiy chizish ---------- */
+function render(){
+  renderChips();
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === ui.tab));
+  if (ui.tab === "cal") renderCalendar(); else renderStats();
+}
+
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => { ui.tab = b.dataset.tab; render(); window.scrollTo(0,0); });
+document.getElementById("btnSettings").onclick = openSettings;
+
+/* Android "orqaga" tugmasi */
+window.handleBack = function(){
+  if (modalOpen) { closeSheet(); return true; }
+  if (ui.tab !== "cal") { ui.tab = "cal"; render(); return true; }
+  return false;
+};
+/* Bildirishnomani bosib ochilganda yoki ilovaga qaytilganda yangilash */
+window.refreshFromNative = function(){ if (!modalOpen) { load(); render(); } };
+/* Yarim tunda kun almashsa yangilash */
+let lastDay = keyOf(todayDate());
+setInterval(() => { const k = keyOf(todayDate()); if (k !== lastDay) { lastDay = k; if (!modalOpen) render(); } }, 60000);
+
+load();
+render();
+})();
+</script>
+</body>
+</html>
