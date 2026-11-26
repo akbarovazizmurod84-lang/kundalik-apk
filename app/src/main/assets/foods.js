@@ -11,8 +11,9 @@ window.FOOD_CATS = [
   ["gosht",  "Go'sht, tuxum, baliq"],
   ["sut",    "Sut mahsulotlari"],
   ["meva",   "Mevalar"],
-  ["sabzi",  "Sabzavot, dukkakli"],
+  ["sabzi",  "Sabzavot, kartoshka"],
   ["yongoq", "Yong'oq, urug'"],
+  ["masalliq","Un, yog', sous"],
   ["ichim",  "Ichimliklar"],
   ["shirin", "Shirinliklar"],
   ["fast",   "Fast-fud"],
@@ -38,6 +39,7 @@ window.FOODS = [
   {id:"chalop",   n:"Chalop",              e:"🥣", c:"milliy", k:40,  p:2,   u:"kosa", ug:300},
   {id:"halim",    n:"Halim",               e:"🥣", c:"milliy", k:150, p:8,   u:"kosa", ug:300},
   {id:"kotlet",   n:"Kotlet",              e:"🍔", c:"milliy", k:250, p:16,  u:"dona", ug:80},
+  {id:"shirguruch", n:"Shirguruch (sutli bo'tqa)", e:"🍚", c:"milliy", k:100, p:3, u:"kosa", ug:300},
 
   // Non va don
   {id:"tandirnon",n:"Tandir non",          e:"🫓", c:"non", k:260, p:8.5, u:"dona", ug:300},
@@ -48,9 +50,22 @@ window.FOODS = [
   {id:"grechka",  n:"Grechka (pishgan)",   e:"🌾", c:"non", k:110, p:4},
   {id:"makaron",  n:"Makaron (pishgan)",   e:"🍝", c:"non", k:150, p:5},
   {id:"suli",     n:"Suli bo'tqa",         e:"🥣", c:"non", k:90,  p:3,   u:"kosa", ug:250},
-  {id:"kartoshka",n:"Kartoshka (qaynatilgan)", e:"🥔", c:"non", k:85, p:2, u:"dona", ug:120},
-  {id:"pyure",    n:"Kartoshka pyuresi",   e:"🥔", c:"non", k:105, p:2.5},
-  {id:"fri",      n:"Kartoshka fri",       e:"🍟", c:"non", k:310, p:3.5},
+  {id:"kartoshka",n:"Kartoshka (qaynatilgan)", e:"🥔", c:"sabzi", k:85, p:2, u:"dona", ug:120},
+  {id:"pyure",    n:"Kartoshka pyuresi",   e:"🥔", c:"sabzi", k:105, p:2.5},
+  {id:"fri",      n:"Kartoshka fri",       e:"🍟", c:"sabzi", k:310, p:3.5},
+  {id:"kartoshkaxom",n:"Kartoshka (xom)",  e:"🥔", c:"sabzi", k:77, p:2, u:"dona", ug:120},
+  {id:"kartoshkaqov",n:"Qovurilgan kartoshka", e:"🥔", c:"sabzi", k:190, p:2.8},
+  {id:"kartoshkapech",n:"Pechda pishgan kartoshka", e:"🥔", c:"sabzi", k:95, p:2.5, u:"dona", ug:150},
+  {id:"lavlagi",   n:"Lavlagi",            e:"🍠", c:"sabzi", k:43, p:1.6, u:"dona", ug:150},
+  {id:"qovoq",     n:"Qovoq",              e:"🎃", c:"sabzi", k:26, p:1},
+  {id:"kabachok",  n:"Kabachok",           e:"🥒", c:"sabzi", k:17, p:1.2},
+  {id:"brokkoli",  n:"Brokkoli",           e:"🥦", c:"sabzi", k:34, p:2.8},
+  {id:"gulkaram",  n:"Gulkaram",           e:"🥦", c:"sabzi", k:25, p:1.9},
+  {id:"ismaloq",   n:"Ismaloq",            e:"🥬", c:"sabzi", k:23, p:2.9},
+  {id:"kokat",     n:"Ko'katlar (kashnich, ukrop)", e:"🌿", c:"sabzi", k:40, p:2.5},
+  {id:"sarimsoq",  n:"Sarimsoq",           e:"🧄", c:"sabzi", k:149, p:6.4, u:"bo'lak", ug:5},
+  {id:"qalampir",  n:"Achchiq qalampir",   e:"🌶️", c:"sabzi", k:40, p:1.9, u:"dona", ug:15},
+  {id:"zaytun",    n:"Zaytun",             e:"🫒", c:"sabzi", k:115, p:0.8, u:"dona", ug:4},
   {id:"bulochka", n:"Bulochka",            e:"🥯", c:"non", k:330, p:8,   u:"dona", ug:70},
 
   // Go'sht, tuxum, baliq
@@ -65,6 +80,12 @@ window.FOODS = [
   {id:"kolbasa",   n:"Kolbasa (varyonniy)",e:"🌭", c:"gosht", k:260, p:12, u:"bo'lak", ug:20},
   {id:"sosiska",   n:"Sosiska",            e:"🌭", c:"gosht", k:270, p:11, u:"dona", ug:50},
   {id:"jigar",     n:"Jigar (qovurilgan)", e:"🥩", c:"gosht", k:200, p:26},
+  {id:"tuxumxom",  n:"Tuxum (xom)",        e:"🥚", c:"gosht", k:143, p:12.6, u:"dona", ug:55},
+  {id:"tuxumoqi",  n:"Tuxum oqi",          e:"🥚", c:"gosht", k:52,  p:11,  u:"dona", ug:33},
+  {id:"omlet",     n:"Omlet (sutli)",      e:"🍳", c:"gosht", k:155, p:10,  u:"porsiya", ug:150},
+  {id:"molxom",    n:"Mol go'shti (xom)",  e:"🥩", c:"gosht", k:190, p:19},
+  {id:"qiyma",     n:"Qiyma (mol go'shti)",e:"🥩", c:"gosht", k:250, p:17},
+  {id:"tovuqxom",  n:"Tovuq go'shti (xom)",e:"🍗", c:"gosht", k:190, p:18},
 
   // Sut mahsulotlari
   {id:"sut",       n:"Sut (2.5%)",         e:"🥛", c:"sut", k:52,  p:2.8, u:"stakan", ug:250},
@@ -78,6 +99,8 @@ window.FOODS = [
   {id:"qaymoq",    n:"Qaymoq",             e:"🥄", c:"sut", k:340, p:2.5, u:"qoshiq", ug:20},
   {id:"sariyog",   n:"Sariyog'",           e:"🧈", c:"sut", k:720, p:0.5, u:"qoshiq", ug:10},
   {id:"yogurt",    n:"Yogurt (mevali)",    e:"🍨", c:"sut", k:90,  p:3,   u:"dona", ug:120},
+  {id:"sut32",     n:"Sut (3.2%)",         e:"🥛", c:"sut", k:60,  p:3,   u:"stakan", ug:250},
+  {id:"brinza",    n:"Brinza",             e:"🧀", c:"sut", k:260, p:18,  u:"bo'lak", ug:30},
 
   // Mevalar
   {id:"olma",      n:"Olma",               e:"🍎", c:"meva", k:52, p:0.3, u:"dona", ug:180},
@@ -96,6 +119,9 @@ window.FOODS = [
   {id:"limon",     n:"Limon",              e:"🍋", c:"meva", k:29, p:1.1},
   {id:"mayiz",     n:"Mayiz",              e:"🍇", c:"meva", k:300, p:3},
   {id:"xurmo",     n:"Xurmo (quritilgan)", e:"🌴", c:"meva", k:280, p:2.5, u:"dona", ug:8},
+  {id:"anor",      n:"Anor",               e:"🍎", c:"meva", k:83, p:1.7, u:"dona", ug:250},
+  {id:"behi",      n:"Behi",               e:"🍐", c:"meva", k:57, p:0.4, u:"dona", ug:200},
+  {id:"olcha",     n:"Olcha",              e:"🍒", c:"meva", k:50, p:0.8},
 
   // Sabzavot va dukkakli
   {id:"pomidor",   n:"Pomidor",            e:"🍅", c:"sabzi", k:18, p:0.9, u:"dona", ug:120},
@@ -119,6 +145,20 @@ window.FOODS = [
   {id:"pista",     n:"Pista",              e:"🥜", c:"yongoq", k:560, p:20},
   {id:"yeryongoq", n:"Yeryong'oq",         e:"🥜", c:"yongoq", k:567, p:26},
   {id:"semechka",  n:"Kungaboqar pistasi", e:"🌻", c:"yongoq", k:580, p:21},
+
+  // Un, yog', sous (masalliqlar)
+  {id:"un",        n:"Un",                 e:"🌾", c:"masalliq", k:364, p:10,  u:"stakan", ug:130},
+  {id:"guruchxom", n:"Guruch (xom)",       e:"🍚", c:"masalliq", k:360, p:7},
+  {id:"grechkaxom",n:"Grechka (xom)",      e:"🌾", c:"masalliq", k:343, p:13},
+  {id:"makaronxom",n:"Makaron (xom)",      e:"🍝", c:"masalliq", k:350, p:12},
+  {id:"sulixom",   n:"Suli yormasi (xom)", e:"🥣", c:"masalliq", k:370, p:13,  u:"qoshiq", ug:15},
+  {id:"kungyog",   n:"Kungaboqar yog'i",   e:"🌻", c:"masalliq", k:884, p:0,   u:"qoshiq", ug:15},
+  {id:"paxtayog",  n:"Paxta yog'i",        e:"🌼", c:"masalliq", k:884, p:0,   u:"qoshiq", ug:15},
+  {id:"zaytunyog", n:"Zaytun moyi",        e:"🫒", c:"masalliq", k:884, p:0,   u:"qoshiq", ug:15},
+  {id:"dumba",     n:"Dumba yog'i",        e:"🥓", c:"masalliq", k:900, p:0.5},
+  {id:"mayonez",   n:"Mayonez",            e:"🥫", c:"masalliq", k:680, p:1,   u:"qoshiq", ug:15},
+  {id:"ketchup",   n:"Ketchup",            e:"🥫", c:"masalliq", k:100, p:1.5, u:"qoshiq", ug:15},
+  {id:"tomatpasta",n:"Tomat pastasi",      e:"🍅", c:"masalliq", k:82,  p:4.3, u:"qoshiq", ug:20},
 
   // Ichimliklar (100 ml)
   {id:"choy",      n:"Choy (shakarsiz)",   e:"🍵", c:"ichim", k:1,  p:0,   u:"piyola", ug:150},
@@ -153,4 +193,4 @@ window.FOODS = [
 ];
 
 /* Yangi mahsulot qo'shishda tanlash uchun rasmlar */
-window.FOOD_EMOJIS = ["🍛","🍜","🥟","🍲","🥘","🍝","🍖","🍗","🥩","🍢","🥚","🍳","🐟","🦐","🌭","🍔","🍕","🌯","🫓","🍞","🥐","🥯","🍚","🥣","🥔","🌽","🥕","🥒","🍅","🥬","🥦","🧅","🧄","🍆","🫑","🍄","🫘","🥗","🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🍒","🍑","🥝","🍍","🥭","🥥","🌰","🥜","🧀","🥛","🧈","🍯","🍫","🍪","🍰","🍦","🍬","🍩","☕","🍵","🧃","🥤","🍹","💧"];
+window.FOOD_EMOJIS = ["🍛","🍜","🥟","🍲","🥘","🍝","🍖","🍗","🥩","🍢","🥚","🍳","🐟","🦐","🌭","🍔","🍕","🌯","🫓","🍞","🥐","🥯","🍚","🥣","🥔","🌽","🥕","🥒","🍅","🥬","🥦","🧅","🧄","🍆","🫑","🍄","🫘","🥗","🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🍒","🍑","🥝","🍍","🥭","🥥","🌰","🥜","🧀","🥛","🧈","🍯","🍫","🍪","🍰","🍦","🍬","🍩","☕","🍵","🧃","🥤","🍹","💧","🎃","🌶️","🫒","🥓","🥫","🌿","🍠","🧂","🌻"];
