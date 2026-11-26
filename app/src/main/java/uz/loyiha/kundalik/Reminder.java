@@ -37,27 +37,101 @@ final class Reminder {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    /** Keyingi eslatmani o'rnatadi (bugun vaqt o'tgan bo'lsa — ertaga). */
-    static void schedule(Context c) {
-        SharedPreferences sp = prefs(c);
-        int h = sp.getInt(KEY_H, 20);
-        int m = sp.getInt(KEY_M, 0);
-
+    /** Keyingi vaqtni hisoblaydi (bugun o'tib ketgan bo'lsa — ertaga). */
+    static long nextTime(int h, int m, long minAheadMs) {
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.HOUR_OF_DAY, h);
         cal.set(Calendar.MINUTE, m);
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
-        if (cal.getTimeInMillis() <= System.currentTimeMillis() + 1000) {
+        if (cal.getTimeInMillis() <= System.currentTimeMillis() + minAheadMs) {
             cal.add(Calendar.DAY_OF_MONTH, 1);
         }
+        return cal.getTimeInMillis();
+    }
 
+    /** Barcha eslatmalarni o'rnatadi: loyiha eslatmasi va 3 mahal ovqat. */
+    static void schedule(Context c) {
+        scheduleProject(c, 1000);
+        for (int k = 0; k < 3; k++) scheduleMeal(c, k, 1000);
+    }
+
+    /** Loyiha eslatmasi. minAheadMs — eslatma hozirdan kamida shuncha keyin bo'lsin. */
+    static void scheduleProject(Context c, long minAheadMs) {
+        SharedPreferences sp = prefs(c);
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
         Intent i = new Intent(c, ReminderReceiver.class);
         PendingIntent pi = PendingIntent.getBroadcast(c, 1, i,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), pi);
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextTime(sp.getInt(KEY_H, 20), sp.getInt(KEY_M, 0), minAheadMs), pi);
+    }
+
+    /* ---------------- Ovqat vaqtlari ---------------- */
+    static final String CHANNEL_MEAL = "ovqat";
+    static final String[] MEAL_NAMES = {"Nonushta", "Tushlik", "Kechki ovqat"};
+    static final String[] MEAL_ICONS = {"🌅", "☀️", "🌙"};
+    static final int[] MEAL_DEF_H = {8, 13, 19};
+
+    static int mealH(Context c, int i) { return prefs(c).getInt("meal" + i + "_h", MEAL_DEF_H[i]); }
+    static int mealM(Context c, int i) { return prefs(c).getInt("meal" + i + "_m", 0); }
+
+    static void setMealTime(Context c, int i, int h, int m) {
+        prefs(c).edit().putInt("meal" + i + "_h", h).putInt("meal" + i + "_m", m).apply();
+    }
+
+    static void scheduleMeal(Context c, int i, long minAheadMs) {
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+        Intent in = new Intent(c, MealReceiver.class);
+        in.putExtra("meal", i);
+        PendingIntent pi = PendingIntent.getBroadcast(c, 11 + i, in,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextTime(mealH(c, i), mealM(c, i), minAheadMs), pi);
+    }
+
+    static void notifyMeal(Context c, int i) {
+        if (i < 0 || i > 2) return;
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationManager nm0 = c.getSystemService(NotificationManager.class);
+            if (nm0 != null && nm0.getNotificationChannel(CHANNEL_MEAL) == null) {
+                NotificationChannel ch = new NotificationChannel(CHANNEL_MEAL, "Ovqat vaqtlari",
+                        NotificationManager.IMPORTANCE_HIGH);
+                ch.setDescription("Nonushta, tushlik va kechki ovqat vaqtida eslatadi");
+                nm0.createNotificationChannel(ch);
+            }
+        }
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+
+        Intent open = new Intent(c, MainActivity.class);
+        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        open.putExtra("meal", i);
+        PendingIntent pi = PendingIntent.getActivity(c, 21 + i, open,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        String vaqt = String.format(Locale.US, "%02d:%02d", mealH(c, i), mealM(c, i));
+        String title = MEAL_ICONS[i] + " " + MEAL_NAMES[i] + " vaqti (" + vaqt + ")";
+        String text = "Yoqimli ishtaha! Nima yeganingizni kiriting — kaloriyasini hisoblab beraman.";
+
+        Notification.Builder b = Build.VERSION.SDK_INT >= 26
+                ? new Notification.Builder(c, CHANNEL_MEAL)
+                : new Notification.Builder(c);
+        b.setSmallIcon(R.drawable.ic_notif)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
+                .setColor(0xFF3550D8)
+                .setAutoCancel(true)
+                .setContentIntent(pi);
+        if (Build.VERSION.SDK_INT < 26) {
+            b.setPriority(Notification.PRIORITY_HIGH);
+            b.setDefaults(Notification.DEFAULT_ALL);
+        }
+        try {
+            nm.notify(200 + i, b.build());
+        } catch (SecurityException ignored) {
+        }
     }
 
     static String keyOf(Calendar d) {

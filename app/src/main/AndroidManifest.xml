@@ -28,6 +28,11 @@
             android:name=".ReminderReceiver"
             android:exported="false" />
 
+        <!-- Nonushta, tushlik, kechki ovqat vaqtida eslatadi -->
+        <receiver
+            android:name=".MealReceiver"
+            android:exported="false" />
+
         <!-- Telefon qayta yoqilganda eslatmani qayta o'rnatadi -->
         <receiver
             android:name=".BootReceiver"

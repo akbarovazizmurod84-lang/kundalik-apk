@@ -9,6 +9,6 @@ public class ReminderReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent intent) {
         Reminder.checkAndNotify(c, false);
-        Reminder.schedule(c);   // ertangi eslatma
+        Reminder.scheduleProject(c, 60000);   // ertangi eslatma
     }
 }

@@ -167,6 +167,87 @@
   .set-row .d{color:var(--muted);font-size:12.5px;margin-top:2px}
   .small-btn{padding:8px 12px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;flex:0 0 auto}
 
+  /* ---------- Ovqat bo'limi ---------- */
+  .day.k-ok{background:var(--ok);color:#fff}
+  .day.k-mid{background:#E9B020;color:#3A2A00}
+  .day.k-hi{background:var(--bad);color:#fff}
+  .day.today.k-ok,.day.today.k-mid,.day.today.k-hi{box-shadow:inset 0 0 0 2.5px var(--ink),inset 0 0 0 4px #fff}
+  .meal-times{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .mt{background:var(--bg);border-radius:10px;padding:5px 9px;font-size:13px;font-weight:600}
+  .today-box{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:12px;
+    background:var(--bg);border-radius:14px;padding:12px}
+  .kcal-big{font-size:26px;font-weight:800;line-height:1}
+  .kcal-big small{font-size:13px;font-weight:600;color:var(--muted)}
+  .k-txt-ok{color:var(--ok)} .k-txt-mid{color:#B7860B} .k-txt-hi{color:var(--bad)} .k-txt-none{color:var(--muted)}
+  .kpill{display:inline-block;font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px}
+  .kpill.k-ok{background:var(--ok-bg);color:var(--ok-ink)}
+  .kpill.k-mid{background:#FFF0C2;color:#7A5600}
+  .kpill.k-hi{background:var(--bad-bg);color:var(--bad-ink)}
+  .kpill.k-none{background:var(--bg);color:var(--muted)}
+  .meal-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 12px;
+    background:var(--bg);border-radius:15px;margin-bottom:9px}
+  .meal-ic{font-size:26px;width:44px;height:44px;border-radius:13px;background:#fff;display:grid;place-items:center;flex:0 0 auto}
+  .meal-mid{flex:1;min-width:0}
+  .meal-mid b{font-size:15.5px}
+  .meal-mid .sub{font-size:12.5px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .meal-k{font-weight:800;font-size:15px;text-align:right;flex:0 0 auto}
+  .meal-k small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+  .sheet.tall{padding-bottom:0}
+  .sheet-foot .btn{font-size:15px;padding:14px 6px;white-space:nowrap}
+  .sheet-foot{position:sticky;bottom:0;background:#fff;padding:10px 0 calc(14px + env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:1fr 1.4fr;gap:10px;border-top:1px solid var(--line);margin-top:8px}
+  .picked{background:var(--bg);border-radius:15px;padding:6px 12px;margin-bottom:12px}
+  .pk{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .pk:first-child{border-top:0}
+  .pk .em{font-size:22px;flex:0 0 auto}
+  .pk .nm{flex:1;min-width:0;font-size:14px;font-weight:600}
+  .pk .nm small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+  .pk .kc{font-weight:800;font-size:14px}
+  .pk .rm{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--bad);font-weight:800;flex:0 0 auto}
+  .pk-total{display:flex;justify-content:space-between;align-items:center;padding:10px 0 6px;border-top:1.5px solid var(--line);font-weight:800}
+  .search{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px 12px 12px 38px;outline:none;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236B7686' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 12px 50% no-repeat}
+  .search:focus{border-color:var(--brand)}
+  .cats{display:flex;gap:7px;overflow-x:auto;margin:10px -16px 8px;padding:0 16px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 auto;padding:7px 12px;border-radius:999px;background:var(--bg);font-size:13px;font-weight:600;white-space:nowrap}
+  .cat.on{background:var(--brand);color:#fff}
+  .prot-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+  .prot-legend span{display:flex;align-items:center;gap:4px}
+  .prot-legend i{width:10px;height:10px;border-radius:50%}
+  .food{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 4px;border-top:1px solid var(--line)}
+  .food:first-child{border-top:0}
+  .f-img{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:28px;flex:0 0 auto;border:2.5px solid}
+  .f-img.p-lo{background:#FDECEC;border-color:var(--bad)}
+  .f-img.p-mid{background:#FFF5D6;border-color:#E9B020}
+  .f-img.p-hi{background:#E3F6EB;border-color:var(--ok)}
+  .f-mid{flex:1;min-width:0}
+  .f-mid b{font-size:14.5px;display:block}
+  .f-mid small{color:var(--muted);font-size:12px}
+  .ppill{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;flex:0 0 auto}
+  .ppill.p-lo{background:var(--bad-bg);color:var(--bad-ink)}
+  .ppill.p-mid{background:#FFF0C2;color:#7A5600}
+  .ppill.p-hi{background:var(--ok-bg);color:var(--ok-ink)}
+  .f-edit{width:30px;height:30px;border-radius:9px;background:var(--bg);color:var(--brand);flex:0 0 auto}
+  .amt-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .amt-head .f-img{width:64px;height:64px;font-size:38px;border-radius:18px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:12px}
+  .seg button{padding:9px 0;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .stepper{display:flex;align-items:center;gap:10px}
+  .stepper button{width:48px;height:48px;border-radius:14px;background:var(--brand-soft);color:var(--brand);font-size:24px;font-weight:800;flex:0 0 auto}
+  .stepper input{flex:1;min-width:0;text-align:center;font-size:24px;font-weight:800;border:1.5px solid var(--line);border-radius:14px;padding:8px;outline:none}
+  .stepper input:focus{border-color:var(--brand)}
+  .amt-res{text-align:center;margin:14px 0;background:var(--bg);border-radius:14px;padding:12px}
+  .amt-res b{font-size:28px}
+  .emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-height:170px;overflow-y:auto;background:var(--bg);border-radius:13px;padding:6px}
+  .emoji-grid button{font-size:24px;padding:5px 0;border-radius:9px}
+  .emoji-grid button.on{background:#fff;box-shadow:inset 0 0 0 2px var(--brand)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px;background:#fff;outline:none}
+  input[type=number]:focus{border-color:var(--brand)}
+  #layer2 .overlay{z-index:30}
+
   .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;
     background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.2);
     animation:up .2s ease;max-width:90vw;text-align:center}
@@ -190,6 +271,10 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
     Kalendar
   </button>
+  <button class="tab" data-tab="food">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v8a2 2 0 0 0 2 2v10M5 2v6M9 2v6M17 22V2c-2.2 0-4 2.7-4 7s1.8 5 4 5"/></svg>
+    Ovqat
+  </button>
   <button class="tab" data-tab="stats">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
     Jadvallar
@@ -197,7 +282,9 @@
 </nav>
 
 <div id="layer"></div>
+<div id="layer2"></div>
 
+<script src="foods.js"></script>
 <script>
 (function(){
 "use strict";
@@ -223,20 +310,28 @@ const niceDate = d => d.getDate()+"-"+MONTHS_G[d.getMonth()]+", "+WD_LONG[wdOf(d
 const uid = () => "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 /* ---------- Ma'lumotlar ---------- */
-let state = { projects:[], entries:{}, current:null, remind:{h:20,m:0} };
+const DEFAULT_MEAL_TIMES = [{h:8,m:0},{h:13,m:0},{h:19,m:0}];
+let state = { projects:[], entries:{}, current:null, remind:{h:20,m:0},
+              food:{}, mealTimes:DEFAULT_MEAL_TIMES.map(x => ({...x})), myFoods:[] };
+
+function applyLoaded(s){
+  state.projects = Array.isArray(s.projects) ? s.projects : [];
+  state.entries  = s.entries && typeof s.entries === "object" ? s.entries : {};
+  state.current  = s.current || null;
+  if (s.remind && typeof s.remind.h === "number") state.remind = s.remind;
+  // Ovqat bo'limi (eski versiyada bu maydonlar yo'q edi)
+  state.food     = s.food && typeof s.food === "object" ? s.food : {};
+  state.myFoods  = Array.isArray(s.myFoods) ? s.myFoods : [];
+  state.mealTimes = (Array.isArray(s.mealTimes) && s.mealTimes.length === 3 && s.mealTimes.every(t => typeof t.h === "number"))
+                    ? s.mealTimes : DEFAULT_MEAL_TIMES.map(x => ({...x}));
+}
 
 function load(){
   let raw = null;
   try { if (Native && Native.loadData) raw = Native.loadData(); } catch(e){}
   if (!raw) { try { raw = localStorage.getItem(STORE_KEY); } catch(e){} }
   if (raw) {
-    try {
-      const s = JSON.parse(raw);
-      state.projects = Array.isArray(s.projects) ? s.projects : [];
-      state.entries  = s.entries && typeof s.entries === "object" ? s.entries : {};
-      state.current  = s.current || null;
-      if (s.remind && typeof s.remind.h === "number") state.remind = s.remind;
-    } catch(e){}
+    try { applyLoaded(JSON.parse(raw)); } catch(e){}
   }
   if (!state.projects.find(p => p.id === state.current)) state.current = state.projects[0] ? state.projects[0].id : null;
 }
@@ -254,8 +349,8 @@ const isEditable = d => { const diff = daysBetween(d, todayDate()); return diff 
 const daysLabel = p => p.days.slice().sort((a,b)=>a-b).map(i => WD_SHORT[i]).join(" · ");
 
 /* ---------- Ko'rinish holati ---------- */
-const ui = { tab:"cal", calY:null, calM:null, stY:null, stM:null };
-(function(){ const t = todayDate(); ui.calY = ui.stY = t.getFullYear(); ui.calM = ui.stM = t.getMonth(); })();
+const ui = { tab:"cal", calY:null, calM:null, stY:null, stM:null, fY:null, fM:null };
+(function(){ const t = todayDate(); ui.calY = ui.stY = ui.fY = t.getFullYear(); ui.calM = ui.stM = ui.fM = t.getMonth(); })();
 
 /* ---------- Eslatma: to'ldirilmagan (hali tahrirlanadigan) kunlar ---------- */
 function pendingList(){
@@ -465,15 +560,28 @@ function renderStats(){
 
 /* ---------- Oynalar (modal) ---------- */
 let modalOpen = false;
-function openSheet(html, onMount){
+function openSheet(html, onMount, cls){
   const layer = document.getElementById("layer");
-  layer.innerHTML = `<div class="overlay" id="ov"><div class="sheet" role="dialog">${html}</div></div>`;
+  layer.innerHTML = `<div class="overlay" id="ov"><div class="sheet ${cls || ""}" role="dialog">${html}</div></div>`;
   modalOpen = true;
-  document.getElementById("ov").addEventListener("click", e => { if (e.target.id === "ov") closeSheet(); });
+  // Katta oynalar (ovqat tanlash) tashqarisini bosganda yopilmaydi — tanlanganlar yo'qolmasin
+  if (!cls) document.getElementById("ov").addEventListener("click", e => { if (e.target.id === "ov") closeSheet(); });
   layer.querySelectorAll("[data-close]").forEach(b => b.onclick = closeSheet);
   if (onMount) onMount(layer);
 }
-function closeSheet(){ document.getElementById("layer").innerHTML = ""; modalOpen = false; }
+function closeSheet(){ document.getElementById("layer").innerHTML = ""; modalOpen = false; closeSheet2(); }
+
+/* Ikkinchi qavat oyna (miqdor tanlash, yangi mahsulot) */
+let modal2Open = false;
+function openSheet2(html, onMount){
+  const layer = document.getElementById("layer2");
+  layer.innerHTML = `<div class="overlay" id="ov2"><div class="sheet" role="dialog">${html}</div></div>`;
+  modal2Open = true;
+  document.getElementById("ov2").addEventListener("click", e => { if (e.target.id === "ov2") closeSheet2(); });
+  layer.querySelectorAll("[data-close2]").forEach(b => b.onclick = closeSheet2);
+  if (onMount) onMount(layer);
+}
+function closeSheet2(){ document.getElementById("layer2").innerHTML = ""; modal2Open = false; }
 function toast(msg){
   const el = document.createElement("div"); el.className = "toast"; el.textContent = msg;
   document.body.appendChild(el); setTimeout(() => el.remove(), 2200);
@@ -585,6 +693,8 @@ function openSettings(){
     <div class="card" style="background:var(--bg);box-shadow:none">
       <div class="set-row"><div><div class="t">Eslatma vaqti</div><div class="d">Ish kunida shu vaqtgacha kiritilmasa eslatadi</div></div>
         <input type="time" id="rtime" value="${hm}" style="width:130px"></div>
+      <div class="set-row"><div><div class="t">Ovqat vaqtlari</div><div class="d">${MEALS.map((m, i) => m.icon + " " + hmText(state.mealTimes[i])).join("  ")}</div></div>
+        <button class="small-btn" id="rmeal">O'zgartirish</button></div>
       <div class="set-row"><div><div class="t">Bildirishnomalar</div><div class="d">${permTxt}</div></div>
         <button class="small-btn" id="rperm">Ruxsat</button></div>
       <div class="set-row"><div><div class="t">Sinab ko'rish</div><div class="d">Hozir bitta eslatma yuboradi</div></div>
@@ -603,6 +713,7 @@ function openSettings(){
         try { if (Native && Native.setReminder) Native.setReminder(h, m || 0); } catch(e){}
         toast("Eslatma vaqti: " + ev.target.value);
       };
+      layer.querySelector("#rmeal").onclick = openMealTimes;
       layer.querySelector("#rperm").onclick = () => {
         try { if (Native && Native.requestNotif) { Native.requestNotif(); toast("Ruxsat oynasi ochildi"); return; } } catch(e){}
         toast("Bu funksiya telefondagi ilovada ishlaydi");
@@ -628,20 +739,394 @@ function openRestore(){
         try {
           const s = JSON.parse(layer.querySelector("#rtxt").value);
           if (!Array.isArray(s.projects)) throw 0;
-          state.projects = s.projects; state.entries = s.entries || {};
-          state.current = s.current || (s.projects[0] && s.projects[0].id) || null;
-          if (s.remind) state.remind = s.remind;
-          save(); closeSheet(); render(); toast("Ma'lumotlar tiklandi");
+          applyLoaded(s);
+          if (!state.projects.find(p => p.id === state.current)) state.current = state.projects[0] ? state.projects[0].id : null;
+          save(); syncNativeTimes(); closeSheet(); render(); toast("Ma'lumotlar tiklandi");
         } catch(e) { layer.querySelector("#rerr").textContent = "Matn noto'g'ri. To'liq nusxani qo'ying."; }
       };
     });
 }
 
+/* =====================================================================
+   OVQATLANISH BO'LIMI
+   ===================================================================== */
+const MEALS = [
+  {name:"Nonushta",     icon:"🌅"},
+  {name:"Tushlik",      icon:"☀️"},
+  {name:"Kechki ovqat", icon:"🌙"}
+];
+const FOOD_EDIT_DAYS = 1;                 // bugun va kecha tahrirlanadi
+const FOODS = window.FOODS || [];
+const FOOD_CATS = window.FOOD_CATS || [["all","Hammasi"]];
+const FOOD_EMOJIS = window.FOOD_EMOJIS || ["🍽️"];
+
+const hmText = t => pad(t.h) + ":" + pad(t.m);
+const r1 = x => Math.round(x * 10) / 10;
+const fmtNum = x => (Math.round(x * 10) / 10).toString().replace(".", ",");
+const normTxt = s => String(s).toLowerCase().replace(/[‘’`ʻʼ']/g, "'");
+const isFoodEditable = d => { const diff = daysBetween(d, todayDate()); return diff >= 0 && diff <= FOOD_EDIT_DAYS; };
+/* Oqsil (100 g da): kam — qizil, o'rtacha — sariq, yuqori — yashil */
+const protClass = p => p >= 12 ? "p-hi" : p >= 5 ? "p-mid" : "p-lo";
+/* Kunlik kaloriya: 2000 gacha yashil, 3000 gacha sariq, undan ko'p qizil */
+const kcalClass = k => k == null ? "k-none" : k <= 2000 ? "k-ok" : k <= 3000 ? "k-mid" : "k-hi";
+
+const allFoods = () => FOODS.concat(state.myFoods.map(f => Object.assign({}, f, {c:"mening"})));
+const foodById = id => allFoods().find(f => f.id === id) || null;
+const mealOf = (key, i) => ((state.food[key] || {})[i]) || null;
+const mealKcal = m => m ? m.items.reduce((a, it) => a + it.kcal, 0) : 0;
+function dayKcal(key){
+  const day = state.food[key]; if (!day) return null;
+  let any = false, sum = 0;
+  for (let i = 0; i < 3; i++) { const m = day[i]; if (m && m.items && m.items.length) { any = true; sum += mealKcal(m); } }
+  return any ? sum : null;
+}
+function syncNativeTimes(){
+  try { if (Native && Native.setMealTimes) Native.setMealTimes(JSON.stringify(state.mealTimes)); } catch(e){}
+  try { if (Native && Native.setReminder) Native.setReminder(state.remind.h, state.remind.m); } catch(e){}
+}
+
+/* --- Ovqat sahifasi: kalendar --- */
+function renderFood(){
+  const main = document.getElementById("main");
+  const t = todayDate(), tk = keyOf(t);
+  const first = new Date(ui.fY, ui.fM, 1);
+  const nDays = new Date(ui.fY, ui.fM + 1, 0).getDate();
+  const isCurMonth = ui.fY === t.getFullYear() && ui.fM === t.getMonth();
+
+  let cells = WD_SHORT.map(w => `<div class="wd">${w}</div>`).join("");
+  for (let i = 0; i < wdOf(first); i++) cells += `<div class="day blank"></div>`;
+  let sum = 0, cnt = 0;
+  for (let dn = 1; dn <= nDays; dn++) {
+    const d = new Date(ui.fY, ui.fM, dn), k = keyOf(d), kc = dayKcal(k);
+    const cls = ["day"];
+    if (d > t) cls.push("future");
+    else if (kc != null) { cls.push(kcalClass(kc)); sum += kc; cnt++; }
+    if (k === tk) cls.push("today");
+    cells += `<button class="${cls.join(" ")}" data-fk="${k}" ${d > t ? "disabled" : ""}>
+      <span class="n">${dn}</span>${kc != null && d <= t ? `<span class="lbl">${kc}</span>` : ""}</button>`;
+  }
+
+  const tkc = dayKcal(tk);
+  const todayMeals = MEALS.map((m, i) => {
+    const ml = mealOf(tk, i);
+    return `<span class="pill ${ml ? "ok" : "gray"}">${m.icon} ${ml ? mealKcal(ml) + " kcal" : "—"}</span>`;
+  }).join(" ");
+
+  main.innerHTML = `
+    <div class="card">
+      <div class="proj-head">
+        <div><h2 class="proj-name">Ovqatlanish</h2><div class="proj-days">Kaloriya kundaligi</div></div>
+        <button class="edit-btn" id="mtimes">⏰ Vaqtlar</button>
+      </div>
+      <div class="meal-times">${MEALS.map((m, i) => `<span class="mt">${m.icon} ${m.name} ${hmText(state.mealTimes[i])}</span>`).join("")}</div>
+      <button class="today-box" id="todayFood">
+        <div style="flex:1">
+          <div style="font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:5px">Bugun</div>
+          <div class="kcal-big ${tkc == null ? "k-txt-none" : "k-txt-" + kcalClass(tkc).slice(2)}">${tkc == null ? "0" : tkc} <small>kcal</small></div>
+          <div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap">${todayMeals}</div>
+        </div>
+        <span style="font-size:22px;color:var(--brand);font-weight:800">›</span>
+      </button>
+    </div>
+    <div class="card">
+      <div class="month-nav" style="margin-top:0">
+        <button class="nav-btn" id="fPrev">‹</button>
+        <h2>${MONTHS[ui.fM]} ${ui.fY}</h2>
+        <button class="nav-btn" id="fNext" ${isCurMonth ? "disabled" : ""}>›</button>
+      </div>
+      <div class="grid">${cells}</div>
+      <div class="legend">
+        <span><i style="background:var(--ok)"></i>2000 kcal gacha</span>
+        <span><i style="background:#E9B020"></i>2000–3000</span>
+        <span><i style="background:var(--bad)"></i>3000 dan ko'p</span>
+      </div>
+      ${cnt ? `<div class="note">Shu oyda ${cnt} kun kiritilgan, kuniga o'rtacha <b>${Math.round(sum / cnt)} kcal</b>.</div>` : ""}
+    </div>`;
+
+  main.querySelectorAll("[data-fk]").forEach(b => b.onclick = () => openFoodDay(fromKey(b.dataset.fk)));
+  document.getElementById("todayFood").onclick = () => openFoodDay(t);
+  document.getElementById("mtimes").onclick = openMealTimes;
+  document.getElementById("fPrev").onclick = () => { ui.fM--; if (ui.fM < 0) { ui.fM = 11; ui.fY--; } render(); };
+  document.getElementById("fNext").onclick = () => { if (isCurMonth) return; ui.fM++; if (ui.fM > 11) { ui.fM = 0; ui.fY++; } render(); };
+}
+
+/* --- Kun oynasi: 3 mahal ovqat --- */
+function openFoodDay(d){
+  const t = todayDate();
+  if (d > t) return;
+  const k = keyOf(d), edit = isFoodEditable(d), kc = dayKcal(k);
+  const rows = MEALS.map((m, i) => {
+    const ml = mealOf(k, i);
+    const names = ml ? ml.items.map(it => it.e + " " + it.name).join(", ") : (edit ? "Bosing va nima yeganingizni kiriting" : "Kiritilmagan");
+    return `<button class="meal-row" data-mi="${i}" ${!edit && !ml ? "disabled" : ""}>
+      <div class="meal-ic">${m.icon}</div>
+      <div class="meal-mid"><b>${m.name}</b> <span style="color:var(--muted);font-size:13px">· ${hmText(state.mealTimes[i])}</span>
+        <div class="sub">${esc(names)}</div></div>
+      <div class="meal-k">${ml ? mealKcal(ml) : "—"}<small>kcal</small></div>
+    </button>`;
+  }).join("");
+  openSheet(`<div class="sheet-head"><div><h3>${niceDate(d)}</h3>
+      <p>Kunlik jami: <span class="kpill ${kcalClass(kc)}">${kc == null ? 0 : kc} kcal</span></p></div>
+      <button class="x" data-close>×</button></div>
+    ${edit ? "" : `<div class="lock">🔒 Faqat bugun va kechani tahrirlash mumkin. Bu kunni faqat ko'rasiz.</div>`}
+    ${rows}
+    <div class="note">Yashil — 2000 kcal gacha, sariq — 3000 gacha, qizil — 3000 dan ko'p.</div>`, layer => {
+      layer.querySelectorAll("[data-mi]").forEach(b => b.onclick = () => {
+        const i = Number(b.dataset.mi);
+        if (edit) openMeal(d, i); else openMealView(d, i);
+      });
+    });
+}
+
+/* Eski kun: faqat ko'rish */
+function openMealView(d, i){
+  const ml = mealOf(keyOf(d), i); if (!ml) return;
+  openSheet2(`<div class="sheet-head"><div><h3>${MEALS[i].icon} ${MEALS[i].name}</h3><p>${niceDate(d)}</p></div>
+      <button class="x" data-close2>×</button></div>
+    <div class="picked">${ml.items.map(it => `<div class="pk"><span class="em">${it.e}</span>
+        <div class="nm">${esc(it.name)}<small>${esc(it.amt)}</small></div><span class="kc">${it.kcal} kcal</span></div>`).join("")}
+      <div class="pk-total"><span>Jami</span><span>${mealKcal(ml)} kcal</span></div></div>
+    <button class="btn soft" data-close2>Yopish</button>`);
+}
+
+/* --- Ovqat kiritish oynasi: mahsulot tanlash --- */
+function openMeal(d, i){
+  const k = keyOf(d);
+  const old = mealOf(k, i);
+  let items = old ? old.items.map(it => Object.assign({}, it)) : [];
+  let cat = "all", q = "";
+
+  openSheet(`<div class="sheet-head"><div><h3>${MEALS[i].icon} ${MEALS[i].name}</h3>
+      <p>${niceDate(d)} · ${hmText(state.mealTimes[i])}</p></div>
+      <button class="x" data-close>×</button></div>
+    <div class="sec-title" style="margin-bottom:6px">Nima yedingiz?</div>
+    <div class="picked" id="picked"></div>
+    <input class="search" id="fq" type="text" placeholder="Mahsulot qidirish: osh, non, olma...">
+    <div class="cats" id="fcats"></div>
+    <div class="prot-legend"><span>Oqsil:</span>
+      <span><i style="background:var(--bad)"></i>kam</span><span><i style="background:#E9B020"></i>o'rtacha</span><span><i style="background:var(--ok)"></i>yuqori</span></div>
+    <div id="flist"></div>
+    <div class="sheet-foot">
+      <button class="btn soft" id="fnew">+ Yangi mahsulot</button>
+      <button class="btn primary" id="fsave">Saqlash</button>
+    </div>`, layer => {
+      const picked = layer.querySelector("#picked"), list = layer.querySelector("#flist"), cats = layer.querySelector("#fcats");
+
+      function drawPicked(){
+        if (!items.length) { picked.innerHTML = `<div class="note" style="padding:8px 0;margin:0">Hali mahsulot tanlanmagan. Pastdan tanlang 👇</div>`; return; }
+        const tot = items.reduce((a, it) => a + it.kcal, 0);
+        picked.innerHTML = items.map((it, j) => `<div class="pk"><span class="em">${it.e}</span>
+            <div class="nm">${esc(it.name)}<small>${esc(it.amt)}</small></div>
+            <span class="kc">${it.kcal} kcal</span><button class="rm" data-rm="${j}">✕</button></div>`).join("")
+          + `<div class="pk-total"><span>Jami</span><span class="kpill ${kcalClass(tot)}" style="font-size:14px">${tot} kcal</span></div>`;
+        picked.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { items.splice(Number(b.dataset.rm), 1); drawPicked(); });
+      }
+      function drawCats(){
+        cats.innerHTML = FOOD_CATS.filter(c => c[0] !== "mening" || state.myFoods.length)
+          .map(c => `<button class="cat ${c[0] === cat ? "on" : ""}" data-c="${c[0]}">${c[1]}</button>`).join("");
+        cats.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { cat = b.dataset.c; drawCats(); drawList(); });
+        const on = cats.querySelector(".cat.on"); if (on && on.scrollIntoView) on.scrollIntoView({inline:"center", block:"nearest"});
+      }
+      function drawList(){
+        const nq = normTxt(q.trim());
+        const arr = allFoods().filter(f => (cat === "all" || f.c === cat) && (!nq || normTxt(f.n).includes(nq)));
+        if (!arr.length) {
+          list.innerHTML = `<div class="note" style="text-align:center;padding:16px 0">"${esc(q)}" topilmadi.<br>
+            <button class="small-btn" id="fnew2" style="margin-top:10px">+ Uni yangi mahsulot sifatida qo'shish</button></div>`;
+          list.querySelector("#fnew2").onclick = () => openNewFood(null, q.trim(), onNewFood);
+          return;
+        }
+        list.innerHTML = arr.map(f => `<div class="food" data-f="${f.id}" role="button">
+            <div class="f-img ${protClass(f.p)}">${f.e}</div>
+            <div class="f-mid"><b>${esc(f.n)}</b><small>100 g — ${f.k} kcal${f.u ? ` · 1 ${esc(f.u)} ≈ ${f.ug} g` : ""}</small></div>
+            <span class="ppill ${protClass(f.p)}">Oqsil ${fmtNum(f.p)} g</span>
+            ${f.c === "mening" ? `<button class="f-edit" data-ef="${f.id}">✎</button>` : ""}
+          </div>`).join("");
+        list.querySelectorAll("[data-f]").forEach(el => el.onclick = ev => {
+          if (ev.target.closest("[data-ef]")) return;
+          const f = foodById(el.dataset.f); if (f) openAmount(f, addItem);
+        });
+        list.querySelectorAll("[data-ef]").forEach(b => b.onclick = () => {
+          const f = state.myFoods.find(x => x.id === b.dataset.ef); if (f) openNewFood(f, "", () => { drawCats(); drawList(); });
+        });
+      }
+      function addItem(it){ items.push(it); drawPicked(); toast(it.name + " qo'shildi"); }
+      function onNewFood(f){ cat = "mening"; q = ""; layer.querySelector("#fq").value = ""; drawCats(); drawList(); openAmount(f, addItem); }
+
+      layer.querySelector("#fq").oninput = ev => { q = ev.target.value; drawList(); };
+      layer.querySelector("#fnew").onclick = () => openNewFood(null, q.trim(), onNewFood);
+      layer.querySelector("#fsave").onclick = () => {
+        if (!items.length && !old) { toast("Kamida bitta mahsulot tanlang"); return; }
+        if (!state.food[k]) state.food[k] = {};
+        if (items.length) state.food[k][i] = { items, saved: Date.now() };
+        else { delete state.food[k][i]; if (!Object.keys(state.food[k]).length) delete state.food[k]; }
+        save(); closeSheet(); render();
+        const kc = dayKcal(k);
+        toast(items.length ? `Saqlandi: ${mealKcal({items})} kcal · kun jami ${kc || 0} kcal` : "O'chirildi");
+        openFoodDay(d);
+      };
+      drawPicked(); drawCats(); drawList();
+    }, "tall");
+}
+
+/* --- Miqdor tanlash --- */
+function openAmount(f, onAdd){
+  const hasUnit = !!(f.u && f.ug);
+  let mode = hasUnit ? "u" : "g";
+  let val = hasUnit ? 1 : 100;
+  openSheet2(`<div class="sheet-head"><div class="amt-head" style="margin:0">
+        <div class="f-img ${protClass(f.p)}">${f.e}</div>
+        <div><h3 style="margin:0;font-size:18px">${esc(f.n)}</h3>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:13px">100 g — ${f.k} kcal · oqsil ${fmtNum(f.p)} g</p></div></div>
+      <button class="x" data-close2>×</button></div>
+    ${hasUnit ? `<div class="seg"><button data-m="u">${esc(f.u)}</button><button data-m="g">gramm</button></div>` : ""}
+    <label style="display:block;font-weight:700;font-size:14px;margin-bottom:8px">Qancha yedingiz?</label>
+    <div class="stepper"><button id="aminus">−</button><input type="number" id="aval" inputmode="decimal" min="0"><button id="aplus">+</button></div>
+    <div class="quick" id="aquick"></div>
+    <div class="amt-res"><div style="font-size:12.5px;color:var(--muted);font-weight:600" id="agram"></div>
+      <b id="akcal">0</b> <span style="font-weight:700">kcal</span>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:4px" id="aprot"></div></div>
+    <button class="btn primary" id="aadd">Qo'shish</button>`, layer => {
+      const inp = layer.querySelector("#aval");
+      const grams = () => mode === "u" ? val * f.ug : val;
+      function upd(){
+        const g = grams();
+        layer.querySelector("#agram").textContent = mode === "u" ? `${fmtNum(val)} ${f.u} ≈ ${Math.round(g)} g` : `${Math.round(g)} g`;
+        layer.querySelector("#akcal").textContent = Math.round(f.k * g / 100);
+        layer.querySelector("#aprot").textContent = `oqsil ${fmtNum(f.p * g / 100)} g`;
+      }
+      function drawMode(){
+        layer.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("on", b.dataset.m === mode));
+        const qs = mode === "u" ? [0.5, 1, 2, 3, 4] : [50, 100, 150, 200, 300];
+        layer.querySelector("#aquick").innerHTML = qs.map(v => `<button data-av="${v}">${fmtNum(v)}${mode === "g" ? " g" : ""}</button>`).join("");
+        layer.querySelectorAll("[data-av]").forEach(b => b.onclick = () => { val = Number(b.dataset.av); inp.value = val; upd(); });
+        inp.value = val; upd();
+      }
+      layer.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
+        if (b.dataset.m === mode) return;
+        val = b.dataset.m === "g" ? Math.round(val * f.ug) : Math.max(0.5, Math.round(val / f.ug * 2) / 2);
+        mode = b.dataset.m; drawMode();
+      });
+      const step = () => mode === "u" ? 0.5 : 10;
+      layer.querySelector("#aminus").onclick = () => { val = Math.max(0, r1(val - step())); inp.value = val; upd(); };
+      layer.querySelector("#aplus").onclick = () => { val = r1(val + step()); inp.value = val; upd(); };
+      inp.oninput = () => { const v = parseFloat(String(inp.value).replace(",", ".")); val = isNaN(v) || v < 0 ? 0 : v; upd(); };
+      layer.querySelector("#aadd").onclick = () => {
+        const g = grams();
+        if (!(g > 0)) { toast("Miqdorni kiriting"); return; }
+        onAdd({ fid: f.id, name: f.n, e: f.e, g: Math.round(g),
+                amt: mode === "u" ? `${fmtNum(val)} ${f.u} (${Math.round(g)} g)` : `${Math.round(g)} g`,
+                kcal: Math.round(f.k * g / 100), p: r1(f.p * g / 100) });
+        closeSheet2();
+      };
+      drawMode();
+    });
+}
+
+/* --- Yangi mahsulot qo'shish / tahrirlash --- */
+function openNewFood(f, preName, onDone){
+  const isNew = !f;
+  let emo = f ? f.e : "🍽️";
+  openSheet2(`<div class="sheet-head"><div><h3>${isNew ? "Yangi mahsulot" : "Mahsulotni tahrirlash"}</h3>
+      <p>Qiymatlar 100 g uchun (qadoqdagi yorliqdan qarash mumkin)</p></div><button class="x" data-close2>×</button></div>
+    <div class="field"><label for="nfn">Nomi</label>
+      <input type="text" id="nfn" maxlength="50" placeholder="Masalan: Uy somsasi" value="${esc(f ? f.n : (preName || ""))}"></div>
+    <div class="field"><label>Rasm tanlang</label>
+      <div class="emoji-grid">${(FOOD_EMOJIS.includes(emo) ? FOOD_EMOJIS : [emo].concat(FOOD_EMOJIS))
+        .map(x => `<button data-em="${x}" class="${x === emo ? "on" : ""}">${x}</button>`).join("")}</div></div>
+    <div class="two">
+      <div class="field"><label for="nfk">Kaloriya <span class="hint">kcal/100 g</span></label>
+        <input type="number" id="nfk" inputmode="decimal" min="0" placeholder="250" value="${f ? f.k : ""}"></div>
+      <div class="field"><label for="nfp">Oqsil <span class="hint">g/100 g</span></label>
+        <input type="number" id="nfp" inputmode="decimal" min="0" placeholder="8" value="${f ? f.p : ""}"></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="nfu">Birlik <span class="hint">(ixtiyoriy)</span></label>
+        <input type="text" id="nfu" maxlength="15" placeholder="dona" value="${esc(f && f.u ? f.u : "")}"></div>
+      <div class="field"><label for="nfug">1 birlik necha g</label>
+        <input type="number" id="nfug" inputmode="decimal" min="0" placeholder="120" value="${f && f.ug ? f.ug : ""}"></div>
+    </div>
+    <div class="note" id="nfprot" style="margin:-6px 0 12px"></div>
+    <div class="err" id="nferr"></div>
+    <div class="row-gap">
+      <button class="btn primary" id="nfsave">${isNew ? "Qo'shish" : "Saqlash"}</button>
+      ${isNew ? "" : `<button class="btn danger-soft" id="nfdel">Mahsulotni o'chirish</button>`}
+    </div>`, layer => {
+      const num = id => parseFloat(String(layer.querySelector(id).value).replace(",", "."));
+      const showProt = () => {
+        const p = num("#nfp");
+        layer.querySelector("#nfprot").innerHTML = isNaN(p) ? "" :
+          `Rang: <span class="ppill ${protClass(p)}">${p >= 12 ? "yashil — oqsil yuqori" : p >= 5 ? "sariq — oqsil o'rtacha" : "qizil — oqsil kam"}</span>`;
+      };
+      layer.querySelector("#nfp").oninput = showProt; showProt();
+      layer.querySelectorAll("[data-em]").forEach(b => b.onclick = () => {
+        emo = b.dataset.em; layer.querySelectorAll("[data-em]").forEach(x => x.classList.toggle("on", x === b));
+      });
+      layer.querySelector("#nfsave").onclick = () => {
+        const n = layer.querySelector("#nfn").value.trim();
+        const k = num("#nfk"), p = num("#nfp"), u = layer.querySelector("#nfu").value.trim(), ug = num("#nfug");
+        const err = layer.querySelector("#nferr");
+        if (!n) { err.textContent = "Mahsulot nomini yozing."; return; }
+        if (isNaN(k) || k < 0 || k > 950) { err.textContent = "Kaloriyani to'g'ri kiriting (100 g uchun, 0–950)."; return; }
+        if (isNaN(p) || p < 0 || p > 100) { err.textContent = "Oqsilni to'g'ri kiriting (100 g uchun, 0–100)."; return; }
+        if (u && !(ug > 0)) { err.textContent = `1 ${u} necha gramm ekanini yozing.`; return; }
+        const data = { n, e: emo, k: Math.round(k), p: r1(p) };
+        if (u && ug > 0) { data.u = u; data.ug = Math.round(ug); }
+        let saved;
+        if (isNew) { saved = Object.assign({ id: "m" + Date.now().toString(36) }, data); state.myFoods.push(saved); }
+        else { saved = state.myFoods.find(x => x.id === f.id); delete saved.u; delete saved.ug; Object.assign(saved, data); }
+        save(); closeSheet2(); toast(isNew ? "Mahsulot qo'shildi" : "Saqlandi");
+        if (onDone) onDone(Object.assign({ c: "mening" }, saved));
+      };
+      const del = layer.querySelector("#nfdel");
+      if (del) del.onclick = () => {
+        if (!del.dataset.sure) { del.dataset.sure = "1"; del.className = "btn danger"; del.textContent = "Rostdan o'chirilsinmi? Yana bosing"; return; }
+        state.myFoods = state.myFoods.filter(x => x.id !== f.id);
+        save(); closeSheet2(); toast("Mahsulot o'chirildi"); if (onDone) onDone(null);
+      };
+    });
+}
+
+/* --- Ovqat vaqtlarini sozlash --- */
+function openMealTimes(){
+  openSheet(`<div class="sheet-head"><div><h3>⏰ Ovqatlanish vaqtlari</h3>
+      <p>Har bir vaqtda telefonga eslatma keladi</p></div><button class="x" data-close>×</button></div>
+    <div class="card" style="background:var(--bg);box-shadow:none">
+      ${MEALS.map((m, i) => `<div class="set-row"><div><div class="t">${m.icon} ${m.name}</div></div>
+        <input type="time" data-ti="${i}" value="${hmText(state.mealTimes[i])}" style="width:130px"></div>`).join("")}
+    </div>
+    <div class="err" id="mterr"></div>
+    <button class="btn primary" id="mtsave">Saqlash</button>`, layer => {
+      layer.querySelector("#mtsave").onclick = () => {
+        const times = [];
+        for (const inp of layer.querySelectorAll("[data-ti]")) {
+          const [h, m] = String(inp.value).split(":").map(Number);
+          if (isNaN(h)) { layer.querySelector("#mterr").textContent = "Barcha vaqtlarni kiriting."; return; }
+          times.push({ h, m: m || 0 });
+        }
+        state.mealTimes = times; save(); syncNativeTimes();
+        closeSheet(); render(); toast("Ovqat vaqtlari saqlandi");
+      };
+    });
+}
+
+/* Bildirishnomani bosib kirilganda shu ovqat oynasini ochish */
+window.openMealFromNative = function(i){
+  i = Number(i); if (!(i >= 0 && i < 3)) return;
+  closeSheet(); ui.tab = "food"; const t = todayDate(); ui.fY = t.getFullYear(); ui.fM = t.getMonth();
+  render(); openMeal(t, i);
+};
+
 /* ---------- Asosiy chizish ---------- */
 function render(){
   renderChips();
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === ui.tab));
-  if (ui.tab === "cal") renderCalendar(); else renderStats();
+  // Loyiha tugmalari faqat loyiha bo'limlarida kerak
+  document.getElementById("chips").style.display = ui.tab === "food" ? "none" : "";
+  document.querySelector(".top h1").textContent = ui.tab === "food" ? "Ovqatlanish" : "Loyiha kundaligi";
+  if (ui.tab === "cal") renderCalendar();
+  else if (ui.tab === "food") renderFood();
+  else renderStats();
 }
 
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => { ui.tab = b.dataset.tab; render(); window.scrollTo(0,0); });
@@ -649,6 +1134,7 @@ document.getElementById("btnSettings").onclick = openSettings;
 
 /* Android "orqaga" tugmasi */
 window.handleBack = function(){
+  if (modal2Open) { closeSheet2(); return true; }
   if (modalOpen) { closeSheet(); return true; }
   if (ui.tab !== "cal") { ui.tab = "cal"; render(); return true; }
   return false;

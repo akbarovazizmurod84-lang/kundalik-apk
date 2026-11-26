@@ -24,6 +24,8 @@ import android.widget.Toast;
  */
 public class MainActivity extends Activity {
     private WebView veb;
+    private boolean sahifaTayyor = false;
+    private int kutilayotganOvqat = -1;   // bildirishnomadan kelgan ovqat (0,1,2)
 
     @Override
     protected void onCreate(Bundle saqlangan) {
@@ -35,7 +37,14 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
         s.setTextZoom(100);
-        veb.setWebViewClient(new WebViewClient());
+        veb.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                sahifaTayyor = true;
+                ovqatniOch();
+            }
+        });
+        kutilayotganOvqat = getIntent() != null ? getIntent().getIntExtra("meal", -1) : -1;
         veb.addJavascriptInterface(new Koprik(), "Android");
         setContentView(veb);
         veb.loadUrl("file:///android_asset/index.html");
@@ -59,6 +68,22 @@ public class MainActivity extends Activity {
         }
         NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         return nm == null || nm.areNotificationsEnabled();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        kutilayotganOvqat = intent.getIntExtra("meal", -1);
+        ovqatniOch();
+    }
+
+    /** Ovqat bildirishnomasi bosilgan bo'lsa — shu ovqatni kiritish oynasini ochadi. */
+    private void ovqatniOch() {
+        if (!sahifaTayyor || veb == null || kutilayotganOvqat < 0) return;
+        int i = kutilayotganOvqat;
+        kutilayotganOvqat = -1;
+        veb.evaluateJavascript("window.openMealFromNative && window.openMealFromNative(" + i + ")", null);
     }
 
     @Override
@@ -90,6 +115,19 @@ public class MainActivity extends Activity {
         public void setReminder(int h, int m) {
             Reminder.prefs(MainActivity.this).edit()
                     .putInt(Reminder.KEY_H, h).putInt(Reminder.KEY_M, m).apply();
+            Reminder.schedule(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void setMealTimes(String json) {
+            try {
+                org.json.JSONArray arr = new org.json.JSONArray(json);
+                for (int i = 0; i < 3 && i < arr.length(); i++) {
+                    org.json.JSONObject t = arr.getJSONObject(i);
+                    Reminder.setMealTime(MainActivity.this, i, t.optInt("h", Reminder.MEAL_DEF_H[i]), t.optInt("m", 0));
+                }
+            } catch (Exception ignored) {
+            }
             Reminder.schedule(MainActivity.this);
         }
 
